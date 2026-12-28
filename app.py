@@ -248,7 +248,7 @@ def load_data():
 @st.cache_data(ttl=60)
 def load_meta():
     conn = st.connection("gsheets", type=GSheetsConnection)
-    meta = conn.read(worksheet="總表", usecols=[8], nrows=1, ttl=0)
+    meta = conn.read(worksheet="總表", usecols=[11], nrows=1, ttl=0)
     cols = meta.columns.tolist()
     next_date = str(cols[0]).strip() if len(cols) > 0 else "—"
     return next_date
