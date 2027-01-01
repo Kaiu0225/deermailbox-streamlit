@@ -112,9 +112,9 @@ def order_card(row: pd.Series) -> None:
     items = [
         ("購買日期", _text(row["購買日期"]), ""),
         ("運回日期", _text(row["運回日期"]), ""),
-        ("包裹重量", _text(row["包裹重量"], " kg"), ""),
-        ("物流單號", _text(row["物流單號"]), " wide"),
         ("金額", f'<span>{_money(row["收費金額"])}</span>', ""),
+        ("物流單號", _text(row["物流單號"]), " wide"),
+        ("包裹重量", _text(row["包裹重量"], " kg"), ""),
     ]
     grid = "".join(
         f'<div class="info-item{extra}"><label>{label}</label>{value}</div>'
