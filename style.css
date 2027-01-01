@@ -1,0 +1,234 @@
+/* ── 字體 ── */
+html, body, [class*="css"] {
+    font-family: 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+}
+
+/* ── CSS 變數：淺色預設 ── */
+:root {
+    --bg-card:      #ffffff;
+    --bg-stat:      #f8fafc;
+    --border:       #e2e8f0;
+    --border-inner: #f1f5f9;
+    --text-title:   #1a1a2e;
+    --text-sub:     #6b7280;
+    --text-body:    #334155;
+    --text-label:   #94a3b8;
+    --text-missing: #cbd5e1;
+    --shadow:       0 1px 4px rgba(0,0,0,0.06);
+}
+
+/* ── CSS 變數：深色覆寫 ── */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-card:      #1e2130;
+        --bg-stat:      #252840;
+        --border:       #353a55;
+        --border-inner: #2d3148;
+        --text-title:   #e8eaf6;
+        --text-sub:     #9ea3c0;
+        --text-body:    #c5c9e0;
+        --text-label:   #6b7280;
+        --text-missing: #4a4f6a;
+        --shadow:       0 1px 6px rgba(0,0,0,0.3);
+    }
+}
+
+/* ── 標題 ── */
+.main-title { text-align: center; padding: 2rem 0 1.2rem 0; }
+.main-title h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-title);
+    letter-spacing: -0.5px;
+    margin-bottom: 0.3rem;
+}
+.main-title p {
+    color: var(--text-sub);
+    font-size: 0.95rem;
+}
+
+/* ── Streamlit input 覆寫（移除白色 div 問題，直接美化原生 input） ── */
+div[data-testid="stTextInput"] {
+    margin: 0.5rem 0 1.5rem 0;
+}
+div[data-testid="stTextInput"] > div > div > input {
+    border: 2px solid var(--border) !important;
+    border-radius: 12px !important;
+    padding: 0.75rem 1rem !important;
+    font-size: 1rem !important;
+    color: var(--text-body) !important;
+    background: var(--bg-card) !important;
+    box-shadow: var(--shadow) !important;
+    transition: border-color 0.2s;
+}
+/* 處理 Focus 狀態 outline */
+div[data-testid="stTextInput"] div[data-baseweb="input"]:focus-within {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+div[data-testid="stTextInput"] > div > div > input:focus {
+    border-color: #C5A482 !important;
+    box-shadow: 0 0 0 3px rgba(197,164,130,0.15) !important;
+    outline: none !important;
+}
+
+/* ── 統計卡 ── */
+.stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+.stat-column { display: flex; flex-direction: column; }
+.stat-title {
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 0.25rem 0;
+    margin-bottom: 0.4rem;
+}
+.stat-card {
+    flex: 1;
+    background: var(--bg-stat);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 0.75rem 0.4rem;
+    text-align: center;
+}
+.stat-card .metric + .metric { margin-top: 0.6rem; }
+.stat-card .num {
+    font-size: clamp(0.95rem, 4vw, 1.3rem);
+    font-weight: 700;
+    color: var(--text-title);
+    overflow-wrap: anywhere;
+}
+.stat-card .lbl { font-size: 0.75rem; color: var(--text-label); }
+
+/* ── 結果標題 ── */
+.result-header {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-sub);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border-inner);
+}
+
+/* ── 商品卡片 ── */
+.order-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+}
+.order-card .product-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-title);
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border-inner);
+}
+.order-card .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem 1rem;
+}
+.order-card .info-item label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-label);
+    letter-spacing: 0.6px;
+    display: block;
+    margin-bottom: 2px;
+}
+.order-card .info-item span {
+    font-size: 0.88rem;
+    color: var(--text-body);
+    font-weight: 500;
+}
+.order-card .info-item.wide { grid-column: span 2; }
+.order-card .info-item span { overflow-wrap: anywhere; }
+.order-card .info-item span.missing,
+.stat-card span.missing {
+    color: var(--text-missing);
+    font-style: italic;
+}
+
+/* ── 狀態徽章 ── */
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+/* ── 狀態顏色（徽章與統計小標題共用） ── */
+.pending { background: #fef9c3; color: #a16207; }
+.transit { background: #f3e8ff; color: #7e22ce; }
+.arrived { background: #dcfce7; color: #15803d; }
+.shipped { background: #dbeafe; color: #1d4ed8; }
+
+/* ── 公告資訊列 ── */
+.meta-strip {
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+    margin: 0.8rem 0 1.8rem 0;
+    flex-wrap: wrap;
+}
+.meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: var(--bg-stat);
+    border: 1.5px solid var(--border);
+    border-radius: 99px;
+    padding: 0.35rem 1rem;
+    font-size: 0.88rem;
+    color: var(--text-body);
+    font-weight: 500;
+}
+.meta-chip .chip-label {
+    color: var(--text-label);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+}
+.meta-chip .chip-value {
+    color: var(--text-title);
+    font-weight: 700;
+}
+
+/* ── 送出按鈕 ── */
+div[data-testid="stButton"] button {
+    width: 100% !important;
+    height: 2rem !important;
+    border-radius: 12px !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px !important;
+    background: linear-gradient(135deg, #C5A482 0%, #b48353 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    box-shadow: 0 4px 15px rgba(197,164,130,0.35) !important;
+    transition: opacity 0.2s, box-shadow 0.2s, transform 0.1s !important;
+    margin-top: 0.1rem !important;
+}
+div[data-testid="stButton"] button:hover {
+    opacity: 0.92 !important;
+    box-shadow: 0 6px 20px rgba(197,164,130,0.5) !important;
+    transform: translateY(-1px) !important;
+}
+div[data-testid="stButton"] button:active {
+    opacity: 1 !important;
+    transform: translateY(0px) !important;
+    box-shadow: 0 2px 8px rgba(197,164,130,0.3) !important;
+}
+
+/* ── 隱藏 Streamlit 預設元素 ── */
+#MainMenu, footer { visibility: hidden; }
