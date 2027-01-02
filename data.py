@@ -8,12 +8,12 @@ ORDER_COLUMNS = [
     "購買日期", "購買人", "商品名稱", "物流單號", "包裹重量", "運回日期",
     "是否寄出", "實付金額", "收費金額", "備註", "包裹狀態",
 ]
-# 「運費計算」A～K 欄
+# 「運費計算」A～L 欄
 SUMMARY_COLUMNS = [
-    "購買人", "運回中重量", "已到貨重量", "運費", "待運回金額", "運回中金額",
+    "購買人", "待運回重量", "運回中重量", "已到貨重量", "運費", "待運回金額", "運回中金額",
     "已到貨金額", "賣貨便金額", "待運回包裹", "運回中包裹", "已到貨包裹",
 ]
-NEXT_DATE_COLUMN = 13
+NEXT_DATE_COLUMN = 14  # O 欄（O1）
 
 
 def _read(worksheet: str, **options) -> pd.DataFrame:
@@ -31,7 +31,7 @@ def load_orders() -> pd.DataFrame:
 @st.cache_data(ttl=60)
 def load_summary() -> tuple[str, pd.DataFrame]:
     """回傳（下次運回時間, 各購買人的統計表）。"""
-    # 第 1 列是標題，N1 直接放日期；不指定標題列，才能用位置讀取 N1
+    # 第 1 列是標題，O1 直接放日期；不指定標題列，才能用位置讀取 O1
     raw = _read("運費計算", header=None).reindex(columns=range(NEXT_DATE_COLUMN + 1))
 
     next_date = raw.iat[0, NEXT_DATE_COLUMN]

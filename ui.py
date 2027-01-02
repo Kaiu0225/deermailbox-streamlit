@@ -17,7 +17,7 @@ STATUS_CLASS = {
 
 # 三張統計卡：(狀態, 包裹數欄位, 金額欄位, 重量欄位)
 STAT_CARDS = [
-    ("待運回", "待運回包裹", "待運回金額", None),
+    ("待運回", "待運回包裹", "待運回金額", "待運回重量"),
     ("運回中", "運回中包裹", "運回中金額", "運回中重量"),
     ("已到貨", "已到貨包裹", "已到貨金額", "已到貨重量"),
 ]
@@ -85,9 +85,8 @@ def stat_cards(summary: pd.DataFrame) -> None:
         metrics = [
             ("包裹總數", _number(total(count_col), "{:.0f}")),
             ("總金額", _money(total(amount_col))),
+            ("總重量", _number(total(weight_col), "{:.2f} kg")),
         ]
-        if weight_col:
-            metrics.append(("總重量", _number(total(weight_col), "{:.2f} kg")))
 
         rows = "".join(
             f'<div class="metric"><div class="lbl">{label}</div>'
